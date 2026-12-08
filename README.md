@@ -114,3 +114,15 @@ Serien-Bonus, 1–4 Spielern (reihum am selben Gerät) und Ergebnis mit
 Übungsliste. Fragen und Fakten stehen in `spiele/kahoot-data.js`.
 Jeder Lernfakt hat eine ID; `node tools/test-kahoot/check.js` prüft, dass
 **jeder Fakt von mindestens einer Frage abgedeckt** ist.
+
+## NMG: Epochen der Schweizer Geschichte
+
+`epochen/index.html` — Aufgabenblock zum Themenheft «Entdeckungsreise durch die
+Schweiz» (S. 36–60) und zu den Lernzielen «NMG Schweizer Geschichte».
+
+- Modi: Lernmodus (Karten + Zeitstrahl), Üben, Prüfungs-Check (20 Aufgaben,
+  Lösungen erst am Ende), Lernziele (Fortschritt pro Lernziel).
+- 8 Aufgabentypen: Multiple Choice, Richtig/Falsch, Lückentext, Reihenfolge,
+  Zuordnen, Paare, Freitext (mit Tippfehler-Toleranz), offene Aufgaben mit Checkliste.
+- Daten: `epochen/data.js`, `aufgaben-a.js`, `aufgaben-b.js`.
+- Daten prüfen: `node tools/test-epochen/check.js`
