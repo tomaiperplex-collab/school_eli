@@ -1,0 +1,257 @@
+/* epochen/style.css — Ergänzungen zu ../style.css (Modus-Leiste, Filter-Chips,
+   MC-Buttons, Fortschrittsbalken werden von dort übernommen). */
+
+#app-main { display: flex; }
+.chips { display: contents; }
+.typ-select {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 3px solid #ccc;
+  background: #fff;
+}
+
+/* --- Zeitstrahl (Lernmodus) --- */
+.zeitstrahl {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.7rem;
+  margin-bottom: 0.8rem;
+  align-items: stretch;
+}
+.zs-epoche {
+  --ep-farbe: #888;
+  flex: 0 0 auto;
+  min-width: 108px;
+  border: 3px solid var(--ep-farbe);
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  color: #2b2b2b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.1);
+}
+.zs-epoche .zs-symbol { font-size: 1.4rem; line-height: 1.1; }
+.zs-epoche .zs-name { font-weight: 800; font-size: 0.85rem; line-height: 1.15; }
+.zs-epoche .zs-zeit { font-size: 0.7rem; color: #555; line-height: 1.15; }
+.zs-epoche.zusatz { border-style: dashed; opacity: 0.8; }
+.zs-epoche.aktiv { background: var(--ep-farbe); color: #fff; opacity: 1; border-style: solid; }
+.zs-epoche.aktiv .zs-zeit { color: #fff; }
+.zs-trenner {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 0.75rem;
+  color: #888;
+  padding: 0 0.2rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* --- Karten (Lernmodus) --- */
+.frage-thema-chip {
+  display: inline-block;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+.karte-titel { margin: 0.2rem 0 0.8rem; font-size: 1.6rem; }
+.karten-punkte { padding-left: 1.3rem; margin: 0 0 1rem; }
+.karten-punkte li { margin-bottom: 0.65rem; font-size: 1.12rem; }
+.merksatz {
+  background: #fff7dd;
+  border-left: 6px solid #ffb703;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-weight: bold;
+  margin: 0 0 1.2rem;
+}
+.hinweis-box {
+  background: #ffecec;
+  border-left: 6px solid #e63946;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 1rem;
+  font-weight: bold;
+}
+
+/* --- Übungsbereich --- */
+#frage-text { font-size: 1.4rem; margin: 0.4rem 0 1rem; }
+.lz-banner {
+  background: #e8f3ff;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.lz-banner-btn {
+  margin-left: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  background: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hilfe { color: #666; font-size: 0.95rem; margin: 0 0 0.7rem; }
+.pruef-btn { display: block; margin: 1rem auto 0; }
+.pruef-btn:disabled { background: #b9c4cc; cursor: not-allowed; }
+.mc-option.gewaehlt { background: #ffb703; color: #402900; }
+
+.feedback { text-align: left; font-weight: normal; margin: 1rem 0 0.8rem; }
+.feedback .fb-kopf { font-size: 1.3rem; font-weight: bold; text-align: center; }
+.feedback .fb-detail { font-size: 1.05rem; margin-top: 0.5rem; color: #2b2b2b; }
+.feedback .fb-info { font-size: 1rem; margin-top: 0.5rem; color: #444; background: #fff7dd; border-radius: 10px; padding: 0.5rem 0.8rem; }
+.feedback.neutral { color: #666; text-align: center; font-weight: bold; }
+.loesung-liste { margin: 0.3rem 0 0; padding-left: 1.3rem; }
+#weiter-btn { margin-top: 0.4rem; }
+
+/* Richtig/Falsch */
+.rf-aussage {
+  margin: 0 0 1rem;
+  padding: 1rem 1.2rem;
+  background: #f4f7fb;
+  border-left: 6px solid #219ebc;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Lückentext */
+.wortbank {
+  background: #f4f7fb;
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.wortbank-titel { font-weight: bold; margin-right: 0.3rem; }
+.wort { background: #fff; border: 2px solid #cfd8e3; border-radius: 999px; padding: 0.1rem 0.7rem; font-weight: bold; font-size: 0.95rem; }
+.luecken-text { font-size: 1.2rem; line-height: 2.5; margin: 0; }
+select.luecke {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.2rem 0.4rem;
+  margin: 0 0.15rem;
+  border: 3px solid #ffb703;
+  border-radius: 10px;
+  background: #fffdf6;
+  max-width: 100%;
+}
+select.luecke.richtig { border-color: #2a9d5c; background: #e4f6ec; }
+select.luecke.falsch { border-color: #e63946; background: #ffeaec; }
+.luecke-loesung { color: #2a9d5c; font-weight: bold; margin: 0 0.4rem 0 0.1rem; }
+
+/* Reihenfolge */
+.rh-antwort { list-style: decimal; padding-left: 2rem; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.rh-antwort li { min-height: 46px; border-radius: 12px; padding: 0.55rem 0.8rem; }
+.rh-antwort li.leer { border: 3px dashed #cfd8e3; background: #fafcff; }
+.rh-antwort li.belegt { background: #fff1c9; border: 3px solid #ffb703; font-weight: bold; cursor: pointer; }
+.rh-antwort li.richtig { background: #e4f6ec; border-color: #2a9d5c; }
+.rh-antwort li.falsch { background: #ffeaec; border-color: #e63946; }
+.rh-pool { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rh-karte {
+  border: none; border-radius: 14px; background: #eef2f7; padding: 0.7rem 1rem; font: inherit; font-weight: bold;
+  cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,0.12); text-align: left;
+}
+.rh-karte:hover { background: #e1e8f0; }
+
+/* Zuordnen */
+.zu-zeile {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.8rem; border: 3px solid #e6ebf1; border-radius: 14px; margin-bottom: 0.5rem; background: #fff;
+}
+.zu-zeile.richtig { border-color: #2a9d5c; background: #e4f6ec; }
+.zu-zeile.falsch { border-color: #e63946; background: #ffeaec; }
+.zu-text { flex: 1 1 240px; font-weight: bold; }
+.zu-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.zu-btn {
+  border: 3px solid #cfd8e3; background: #f4f7fb; border-radius: 999px; padding: 0.4rem 0.9rem; font: inherit; font-weight: bold; cursor: pointer;
+}
+.zu-btn.gewaehlt { background: #ffb703; border-color: #ffb703; color: #402900; }
+
+/* Paare verbinden */
+.pa-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.pa-spalte { display: flex; flex-direction: column; gap: 0.5rem; }
+.pa-item {
+  border: 3px solid #cfd8e3; background: #f4f7fb; border-radius: 14px; padding: 0.7rem 0.8rem; font: inherit; font-weight: bold;
+  text-align: left; cursor: pointer; min-height: 52px;
+}
+.pa-item.gewaehlt { border-color: #219ebc; background: #dff3fa; }
+.pa-item.verbunden { color: #1b1b1b; }
+.pa-item.pf0 { background: #ffd9d6; border-color: #ef6f64; }
+.pa-item.pf1 { background: #d9ecff; border-color: #5aa5f0; }
+.pa-item.pf2 { background: #dcf5df; border-color: #55b865; }
+.pa-item.pf3 { background: #fff0c2; border-color: #e6b422; }
+.pa-item.pf4 { background: #ecdcff; border-color: #a073e0; }
+.pa-item.pf5 { background: #ffe1c9; border-color: #e68a3a; }
+.pa-item.richtig { outline: 4px solid #2a9d5c; }
+.pa-item.falsch { outline: 4px solid #e63946; }
+.pa-item:disabled { cursor: default; }
+@media (max-width: 560px) { .pa-raster { gap: 0.5rem; } .pa-item { font-size: 0.9rem; padding: 0.55rem; } }
+
+/* Freitext */
+.frei-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.frei-form input {
+  flex: 1; min-width: 200px; font-size: 1.15rem; padding: 0.8rem 1rem; border-radius: 999px; border: 3px solid #ccc;
+}
+.frei-form input:focus { outline: none; border-color: #ffb703; }
+.frei-form input.richtig { border-color: #2a9d5c; background: #e4f6ec; }
+.frei-form input.falsch { border-color: #e63946; background: #ffeaec; }
+
+/* Denk-Aufgaben */
+.offen-feld {
+  width: 100%; font: inherit; font-size: 1.05rem; padding: 0.8rem 1rem; border: 3px solid #ccc; border-radius: 14px; resize: vertical; margin-bottom: 0.8rem;
+}
+.offen-feld:focus { outline: none; border-color: #ffb703; }
+.offen-loesung { margin-top: 0.8rem; }
+.offen-loesung h3 { margin: 0.8rem 0 0.3rem; font-size: 1.05rem; }
+.muster { background: #e4f6ec; border-left: 6px solid #2a9d5c; border-radius: 10px; padding: 0.7rem 1rem; margin: 0; }
+.checkliste { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.8rem; }
+.checkliste label { display: flex; gap: 0.6rem; align-items: flex-start; background: #f4f7fb; padding: 0.6rem 0.8rem; border-radius: 12px; cursor: pointer; }
+.checkliste input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 0.1rem; }
+
+/* Prüfungs-Auswertung */
+.test-punkte { font-size: 1.6rem; margin: 0.2rem 0; text-align: center; }
+.test-urteil { text-align: center; font-weight: bold; margin: 0 0 1rem; }
+.test-lz { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.test-lz-zeile { display: flex; align-items: center; gap: 0.7rem; }
+.test-lz-zeile > span:first-child { width: 130px; font-weight: bold; font-size: 0.9rem; }
+.test-fehler { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1rem; }
+.test-fehler-karte { background: #fff6f6; border-left: 6px solid #e63946; border-radius: 12px; padding: 0.7rem 1rem; }
+.test-fehler-thema { font-size: 0.85rem; color: #666; font-weight: bold; }
+.test-fehler-frage { font-weight: bold; margin: 0.2rem 0; }
+.test-buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1rem; }
+
+/* Lernziele */
+.lz-hinweis { color: #555; font-size: 0.95rem; }
+.lz-liste { display: flex; flex-direction: column; gap: 0.9rem; }
+.lz-karte { border: 3px solid #e6ebf1; border-radius: 16px; padding: 0.8rem 1rem; }
+.lz-kopf { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: bold; }
+.lz-icon { font-size: 1.3rem; }
+.lz-nr { white-space: nowrap; color: #b07d00; }
+.lz-meta { color: #666; font-size: 0.85rem; margin: 0.3rem 0 0.5rem; }
+.lz-zeile { display: flex; align-items: center; gap: 0.8rem; }
+.lz-btns { margin-top: 0.6rem; }
+.lz-ueben { padding: 0.5rem 1.2rem; min-height: 44px; font-size: 1rem; }
+.test-info { text-align: center; }
+
+@media (max-width: 600px) {
+  .karte-titel { font-size: 1.35rem; }
+  #frage-text { font-size: 1.2rem; }
+  .luecken-text { font-size: 1.05rem; }
+  .test-lz-zeile > span:first-child { width: 90px; }
+}

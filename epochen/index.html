@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Epochen der Schweizer Geschichte lernen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared/shell.css" />
+<link rel="stylesheet" href="../style.css" />
+<!-- ?v=N an style.css/data.js/aufgaben-*.js/app.js hochzählen, wenn eine dieser
+     Dateien geändert wird — GitHub Pages liefert sie sonst gecacht aus. -->
+<link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+
+<nav class="fach-tabs">
+  <a class="fach-tab aktiv" href="../index.html">🏔️ NMG</a>
+  <a class="fach-tab" href="../deutsch/index.html">📖 Deutsch</a>
+  <a class="fach-tab" href="../franzoesisch/index.html">🇫🇷 Französisch</a>
+  <a class="fach-tab" href="../spiele/index.html">🎮 Spiele</a>
+  <a class="fach-tab" href="../mathe/index.html">➗ Mathe</a>
+</nav>
+
+<nav class="sub-tabs" aria-label="NMG-Themen">
+  <a class="sub-tab" href="../index.html">🏔️ Kanton Bern</a>
+  <a class="sub-tab" href="../stadt-bern/index.html">🐻 Stadt Bern</a>
+  <a class="sub-tab aktiv" href="index.html">⏳ Epochen</a>
+</nav>
+
+<header class="app-header">
+  <h1>⏳ Epochen der Schweizer Geschichte</h1>
+  <p class="subtitle">Von der Altsteinzeit bis heute · Themenheft «Entdeckungsreise durch die Schweiz», Seiten 36–60</p>
+</header>
+
+<nav class="mode-bar" id="mode-bar">
+  <button class="mode-btn" data-mode="lernmodus">📚 Lernmodus</button>
+  <button class="mode-btn" data-mode="uebung">✍️ Üben</button>
+  <button class="mode-btn" data-mode="test">📝 Prüfungs-Check</button>
+  <button class="mode-btn" data-mode="lernziele">🎯 Lernziele</button>
+</nav>
+
+<section class="filter-bar" id="filter-bar" aria-label="Themen-Filter">
+  <span class="filter-label">Themen:</span>
+  <span id="themen-chips" class="chips"></span>
+  <select id="typ-select" class="typ-select hidden" aria-label="Aufgabentyp"></select>
+</section>
+
+<main id="app-main">
+
+  <!-- Lernmodus: Zeitstrahl + Karten -->
+  <section id="lernmodus" class="panel">
+    <div id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl der Epochen"></div>
+    <div class="lernmodus-kopf">
+      <span id="lernmodus-zaehler"></span>
+    </div>
+    <span id="lernmodus-thema" class="frage-thema-chip"></span>
+    <h2 id="lernmodus-titel" class="karte-titel"></h2>
+    <ul id="lernmodus-punkte" class="karten-punkte"></ul>
+    <p id="lernmodus-hinweis" class="hinweis-box hidden"></p>
+    <p id="lernmodus-merksatz" class="merksatz hidden"></p>
+    <div class="lernmodus-controls">
+      <button id="lernmodus-prev" class="big-btn">← Zurück</button>
+      <button id="lernmodus-next" class="big-btn">Weiter →</button>
+    </div>
+  </section>
+
+  <!-- Üben und Prüfungs-Check teilen sich diesen Bereich -->
+  <section id="uebung" class="panel hidden">
+    <div id="lz-banner" class="lz-banner hidden"></div>
+    <div class="uebung-kopf">
+      <span id="frage-zaehler"></span>
+      <span id="punktestand"></span>
+    </div>
+    <h2 id="frage-text"></h2>
+    <div id="aufgabe-inhalt"></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <button id="weiter-btn" class="big-btn hidden">Weiter →</button>
+  </section>
+
+  <section id="test-ergebnis" class="panel hidden"></section>
+
+  <section id="lernziele" class="panel hidden"></section>
+
+</main>
+
+<footer class="app-footer">
+  <p>Erstellt zur NMG-Prüfungsvorbereitung · läuft komplett lokal im Browser</p>
+</footer>
+
+<script src="data.js?v=1"></script>
+<script src="aufgaben-a.js?v=1"></script>
+<script src="aufgaben-b.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
